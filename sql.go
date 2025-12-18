@@ -44,6 +44,9 @@ func (uuid *UUID) Scan(src interface{}) error {
 		}
 		copy((*uuid)[:], src)
 
+	case UUID:
+		*uuid = src
+
 	default:
 		return fmt.Errorf("Scan: unable to scan type %T into UUID", src)
 	}

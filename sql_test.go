@@ -14,14 +14,20 @@ func TestScan(t *testing.T) {
 	badTypeTest := 6
 	invalidTest := "f47ac10b-58cc-0372-8567-0e02b2c3d4"
 
+	uuidTest := MustParse(stringTest)
+
 	byteTest := make([]byte, 16)
-	byteTestUUID := MustParse(stringTest)
-	copy(byteTest, byteTestUUID[:])
+	copy(byteTest, uuidTest[:])
 
 	// sunny day tests
 
 	var uuid UUID
 	err := (&uuid).Scan(stringTest)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = (&uuid).Scan(uuidTest)
 	if err != nil {
 		t.Fatal(err)
 	}
